@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Страница не найдена — AdDash</title>
+  <script>
+    // При вставке ссылки из сообщения к имени файла иногда добавляется обратная косая черта.
+    const pasted = location.pathname.match(/^\/addash-site\/((?:classic-|new-)?[a-z-]+\.html)(?:%5c|\/)+$/i);
+    if (pasted) location.replace('/addash-site/' + pasted[1] + location.search + location.hash);
+  </script>
+  <style>
+    body{margin:12vh auto;padding:1.5rem;max-width:37rem;font:1.1rem/1.6 system-ui,sans-serif;color:#14251e;background:#f8faf8}
+    h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15}a{color:#126444;text-underline-offset:.2em}
+  </style>
+</head>
+<body>
+  <strong>AdDash</strong>
+  <h1>Страница не найдена</h1>
+  <p>Проверьте ссылку или перейдите на <a href="/addash-site/">главную страницу</a>.</p>
+  <a href="/addash-site/new-login.html">Войти в аккаунт</a>
+</body>
+</html>

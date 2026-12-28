@@ -238,7 +238,9 @@ for (const editor of document.querySelectorAll('.account-editor')) {
   editor.oncancel = event => { if (submit.disabled) event.preventDefault(); };
 }
 
-if (await authorize('manager')) {
+const employee = await authorize('manager');
+if (employee) {
+  document.querySelector('#admin-link').hidden = employee.role !== 'admin';
   document.querySelector('#database-link').hidden = false;
   tabs({ stats: summary, orders: showOrders, clients, chats, services, content });
 }

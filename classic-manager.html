@@ -150,6 +150,7 @@
         <a href="#" class="mgr-nav__link" data-section="clients">Клиенты</a>
         <a href="#" class="mgr-nav__link" data-section="orders">Заказы</a>
         <a href="#" class="mgr-nav__link" data-section="services">Управление услугами</a>
+        <a href="classic-admin.html" class="mgr-nav__link" id="admin-link" style="display:none">Администратор →</a>
         <a href="classic-database.html" class="mgr-nav__link" id="database-link" style="display:none">База данных →</a>
     </aside>
 
@@ -170,7 +171,8 @@
                 return false;
             }
             document.getElementById('accessDenied').style.display = 'none';
-            document.getElementById('database-link').style.removeProperty('display');
+        if (data.role === 'admin') document.getElementById('admin-link').style.removeProperty('display');
+        document.getElementById('database-link').style.removeProperty('display');
             document.getElementById('panelContent').style.display = 'block';
             return true;
         } catch(err) {

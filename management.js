@@ -27,7 +27,8 @@
   window.managementRoutes = async ctx => {
     const { path, method, query = {}, data = {}, auth, db, fail, rows, orderRows, now } = ctx;
     if (!reads.has(path) && !writes.has(path)) return undefined;
-    const manager = auth?.role === 'manager' && !!auth.uid;
+    const manager = ['manager', 'admin'].includes(auth?.role) && !!auth.uid;
+    const sender = manager ? 'manager' : 'client';
     const client = auth?.role === 'client' && !!auth.uid;
     if ((path.startsWith('manager/') || managerOnly.has(path)) && !manager) {
       fail(403, 'Доступ запрещён');
@@ -209,7 +210,7 @@
     if (path === 'chat/send.php') {
       const id = integer(db.next());
       await db.put('messages/' + id, {
-        id, client_id: uid, manager_id: manager ? auth.uid : null, sender: auth.role,
+        id, client_id: uid, manager_id: manager ? auth.uid : null, sender,
         message: field('message'), is_read: 0, created_at: now()
       });
       return { success: true, message_id: id };
@@ -218,7 +219,7 @@
     // В один запрос включаем только сообщения, уже показанные получателю.
     const changes = {};
     for (const message of messages) {
-      if (message.sender !== auth.role && !message.is_read) {
+      if (message.sender !== sender && !message.is_read) {
         changes['messages/' + integer(message.id) + '/is_read'] = 1;
       }
     }

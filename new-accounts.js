@@ -21,10 +21,11 @@ export async function authorize(role) {
       else state.innerHTML = 'Доступ только для менеджеров. <a class="link" href="new-login.html">Войти</a>';
       return;
     }
-    if (user.role !== role) {
+    if (user.role !== role && !(user.role === 'admin' && role === 'manager')) {
       const isClient = user.role === 'client';
       state.innerHTML = isClient
         ? 'Доступ только для менеджеров. <a class="link" href="new-cabinet.html">Личный кабинет</a>'
+        : user.role === 'admin' ? 'Вы вошли как администратор. <a class="link" href="new-admin.html">Управление</a>'
         : 'Вы вошли как менеджер. <a class="link" href="new-manager.html">Панель менеджера</a>';
       return;
     }

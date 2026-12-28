@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru" data-theme="light" data-variant="new">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <script src="accounts.js"></script><script src="management.js"></script><script src="firebase.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Администратор — AdDash</title>
+  <link rel="icon" href="new-mark.svg" type="image/svg+xml">
+  <style>@font-face { font-family: Onest; font-weight: 100 900; font-display: swap; src: url("new-Onest.ttf") format("truetype"); }</style>
+  <link rel="stylesheet" href="new-admin-panel.css">
+  <link rel="stylesheet" href="new-theme.css">
+  <script defer src="new-admin-panel.js"></script>
+  <script defer src="new-theme.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap toolbar">
+      <a href="new-index.html" class="brand" aria-label="На главную AdDash">
+        <img src="new-mark.svg" width="31" height="31" alt="">AdDash
+      </a>
+      <nav aria-label="Управление">
+        <a href="new-manager.html">Панель заказов</a>
+        <a href="new-database.html">База данных</a>
+      </nav>
+      <div class="controls">
+        <button class="site-theme icon-button" type="button" aria-label="Сменить тему">
+          <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+          <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <button class="exit" id="logout" type="button" aria-label="Выйти" hidden>
+          <span>Выйти</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3H4v18h6M9 12h12m-5-5 5 5-5 5"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Администратор</h1>
+      <div class="connection">
+        <div>
+          <div id="status">Проверяем подключение…</div>
+          <div id="project" class="sub"></div>
+        </div>
+        <button id="refresh" class="icon-button" type="button" aria-label="Обновить данные" title="Обновить данные">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 5v6h-6m6 0a8.5 8.5 0 1 0-2 7"/></svg>
+        </button>
+      </div>
+    </div>
+    <p id="access" role="alert" hidden>Войдите под учётной записью администратора. <a href="new-login.html">Перейти ко входу</a></p>
+    <p id="notice" role="status"></p>
+    <div id="workspace" hidden>
+      <nav class="jump" aria-label="Разделы страницы">
+        <a href="#log">Журнал</a><a href="#catalog">Услуги</a><a href="#team">Сотрудники</a>
+      </nav>
+      <div class="columns">
+        <section class="panel" id="log" aria-labelledby="log-title">
+          <div class="section-head">
+            <h2 id="log-title" tabindex="-1">Журнал изменений</h2>
+            <a href="new-database.html" class="db-link">Таблицы <span id="table-count"></span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>
+            </a>
+          </div>
+          <ol id="events"></ol>
+          <p class="empty" id="first-change" hidden>Здесь появятся первые изменения. Например, попробуйте изменить цену услуги.</p>
+          <button class="more" id="more" type="button" hidden>Показать ещё</button>
+        </section>
+        <aside>
+          <section class="panel" id="catalog" aria-labelledby="catalog-title">
+            <div class="section-head">
+              <h2 id="catalog-title">Услуги</h2>
+              <button class="button add" id="add-service" type="button" aria-label="Добавить услугу">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Добавить
+              </button>
+            </div>
+            <ul id="services"></ul>
+          </section>
+          <section class="panel" id="team" aria-labelledby="team-title">
+            <div class="section-head">
+              <h2 id="team-title">Сотрудники</h2>
+              <button class="button add" id="add-manager" type="button" aria-label="Добавить менеджера">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Добавить
+              </button>
+            </div>
+            <ul id="staff"></ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form method="dialog" autocomplete="off">
+      <div class="section-head">
+        <h2 id="editor-title"></h2>
+        <button class="icon-button" data-cancel type="button" aria-label="Закрыть">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+      <p class="description" id="prompt"></p>
+      <fieldset id="service-fields" hidden disabled>
+        <label>Название<input name="name" required maxlength="255"></label>
+        <label>Описание<textarea name="description" rows="4" required maxlength="5000"></textarea></label>
+        <label>Цена, ₽<input name="price" type="number" inputmode="numeric" min="1" max="2147483647" required></label>
+      </fieldset>
+      <fieldset id="manager-fields" hidden disabled>
+        <label>Имя<input name="username" required maxlength="100" autocomplete="off"></label>
+        <label>Email для входа<input name="email" type="email" required maxlength="254" autocomplete="off"></label>
+        <label>Пароль<input name="password" type="password" required minlength="8" autocomplete="new-password" aria-describedby="password-hint"></label>
+        <span class="sub" id="password-hint">Минимум 8 символов</span>
+      </fieldset>
+      <p class="error" role="alert" id="form-error"></p>
+      <div class="actions">
+        <button data-cancel type="button" class="button secondary">Отмена</button>
+        <button type="submit" class="button" id="submit"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

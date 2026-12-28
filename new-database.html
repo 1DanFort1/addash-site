@@ -15,7 +15,7 @@
   <header class="db-header">
     <div class="db-width db-bar">
       <a href="new-index.html" class="db-logo">AdDash</a>
-      <a href="new-manager.html" class="db-link">← Вернуться в панель</a>
+      <a id="back" href="new-manager.html" class="db-link">← Вернуться в панель</a>
       <div data-db-theme></div>
     </div>
   </header>
@@ -28,6 +28,12 @@
         </svg>
         Обновить
       </button>
+    </div>
+    <div id="connection" hidden>
+      <span class="db-live">Подключено</span>
+      <span id="source"></span>
+      <span>Обновлено <time id="updated"></time></span>
+      <span>Автообновление каждые 4 с</span>
     </div>
     <div id="notice" role="status">
       <span id="notice-text">Проверяем доступ…</span>

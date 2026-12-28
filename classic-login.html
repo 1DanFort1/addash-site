@@ -178,7 +178,9 @@
             const data = await response.json();
 
             if (data.success) {
-                if (data.user.role === 'manager') {
+                if (data.user.role === 'admin') {
+                    window.location.href = 'classic-admin.html';
+                } else if (data.user.role === 'manager') {
                     window.location.href = 'classic-manager.html';
                 } else {
                     window.location.href = redirectUrl;

@@ -930,6 +930,13 @@ async function checkClientAuth() {
             cabinetBtn.style.transition = 'opacity 0.3s ease, transform 0.2s ease';
         }
         
+        if (!data.authenticated && loginBtn) {
+            const staff = await fetch('/api/auth/check.php').then(res => res.json());
+            if (staff.authenticated) {
+                loginBtn.href = staff.role === 'admin' ? 'classic-admin.html' : 'classic-manager.html';
+                loginBtn.textContent = staff.role === 'admin' ? 'Управление' : 'Панель';
+            }
+        }
         // Небольшая задержка для плавности
         setTimeout(() => {
             if (data.authenticated) {

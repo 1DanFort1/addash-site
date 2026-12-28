@@ -41,7 +41,7 @@
         registered = true;
       }
       const user = await post('/api/auth/login.php', { email: fields.email, password: fields.password });
-      location.replace(user.user.role === 'manager' ? 'new-manager.html' : next);
+      location.replace(user.user.role === 'admin' ? 'new-admin.html' : user.user.role === 'manager' ? 'new-manager.html' : next);
     } catch (reason) {
       if (registered) {
         error.textContent = 'Аккаунт создан. Войдите с указанной почтой и паролем.';

@@ -29,7 +29,7 @@
     const client = await api('/api/auth/check-client.php');
     if (client.authenticated) return { ...client, role: 'client' };
     const manager = await api('/api/auth/check.php');
-    if (manager.authenticated) return { ...manager, name: manager.user, role: 'manager' };
+    if (manager.authenticated) return { ...manager, name: manager.user, role: manager.role || 'manager' };
     return { authenticated: false, role: null };
   }
 
@@ -99,9 +99,10 @@
       link.outerHTML = `<button class="site-account" type="button" data-logout aria-label="Выйти"><span>Выйти</span>${icon('exit', 20)}</button>`;
       return;
     }
-    link.href = user.role === 'manager' ? 'new-manager.html' : 'new-cabinet.html';
-    link.setAttribute('aria-label', 'Кабинет');
-    link.querySelector('span').textContent = 'Кабинет';
+    link.href = user.role === 'admin' ? 'new-admin.html' : user.role === 'manager' ? 'new-manager.html' : 'new-cabinet.html';
+    const title = user.role === 'admin' ? 'Управление' : 'Кабинет';
+    link.setAttribute('aria-label', title);
+    link.querySelector('span').textContent = title;
   });
 
   const theme = header.querySelector('.site-theme');

@@ -281,3 +281,8 @@
   .mgr-content .filter-bar > * { max-width: 100%; }
   .mgr-content .table-container { max-width: 100%; overflow-x: auto; }
 }
+body.mgr-body .mgr-layout { width: 100%; }
+@media (max-width: 340px) {
+  [data-design-layout="classic"] .header__controls :is(#cartBtn, #cabinetBtn, #loginBtn) { padding-inline: 4px; }
+  [data-design-layout="classic"] .header__inner { padding-inline: 8px; gap: 4px; }
+}

@@ -19,6 +19,7 @@
     'orders/history.php': 'GET'
   };
   const statuses = ['new', 'paid', 'processing', 'completed', 'cancelled'];
+  const staff = user => user?.role === 'admin' || user?.role === 'manager';
 
   function field(ctx, key, limit, required = true) {
     const raw = ctx.data[key] ?? '';
@@ -60,8 +61,8 @@
     const { uid } = await ctx.signin(field(ctx, 'email', 254), password(ctx));
     try {
       const user = await ctx.db.get('users/' + uid);
-      if (user?.role === 'manager') {
-        return { success: true, user: { role: 'manager', name: user.username } };
+      if (staff(user) && user.active !== 0) {
+        return { success: true, user: { role: user.role, name: user.username } };
       }
       const client = await ctx.db.get('clients/' + uid);
       if (!client) ctx.fail(403, 'Профиль клиента не найден. Обратитесь к администратору.');
@@ -166,7 +167,7 @@
   async function getOrder(ctx, value) {
     const id = integer(ctx, value);
     const order = await ctx.db.get('orders/' + id);
-    if (!order || order.id !== id || (ctx.auth.role !== 'manager' && order.client_id !== ctx.auth.uid)) {
+    if (!order || order.id !== id || (!staff(ctx.auth) && order.client_id !== ctx.auth.uid)) {
       ctx.fail(404, 'Заказ не найден.');
     }
     return order;
@@ -187,7 +188,7 @@
 
   async function history(ctx) {
     const order = await getOrder(ctx, ctx.query.id);
-    const records = ctx.auth.role === 'manager'
+    const records = staff(ctx.auth)
       ? await ctx.db.where('order_status_history', 'order_id', order.id)
       : await ctx.db.where('order_status_history', 'client_id', ctx.auth.uid);
     const entries = ctx.rows(records)
@@ -202,11 +203,18 @@
     const { path, method, auth, fail } = ctx;
     if (!Object.hasOwn(methods, path)) return undefined;
     if (method !== methods[path]) fail(405, 'Метод не поддерживается.');
-    const manager = auth?.role === 'manager' && !!auth.uid;
+    const manager = staff(auth) && !!auth.uid;
     const client = auth?.role === 'client' && !!auth.uid;
     switch (path) {
-      case 'auth/check.php':
-        return { authenticated: manager, user: manager ? auth.name : null };
+      case 'auth/check.php': {
+        if (!manager) return { authenticated: false, user: null };
+        const account = await ctx.db.get('users/' + auth.uid);
+        if (!staff(account) || account.active === 0 || account.role !== auth.role) {
+          ctx.logout();
+          return { authenticated: false, user: null };
+        }
+        return { authenticated: true, user: account.username, role: account.role };
+      }
       case 'auth/check-client.php': {
         if (!client) return { authenticated: false };
         const { name, email } = await profile(ctx);
