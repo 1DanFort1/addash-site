@@ -155,14 +155,14 @@
       items:(grouped.get(o.id)||[]).join(', ')}));
   }
   const tables = {
-    orders:'id client_id customer_name customer_phone customer_email comment total_price status created_at',
-    order_items:'id order_id service_id service_name quantity price',
+    orders:'id status total_price customer_name created_at client_id customer_phone customer_email comment',
+    order_items:'id order_id service_name quantity price service_id',
     order_status_history:'id order_id status source created_at',
     clients:'id name email phone created_at',
     users:'id username role active created_at',
-    services:'id name description features price icon target_audience result process created_at',
+    services:'id name price description features icon target_audience result process created_at',
     messages:'id client_id manager_id sender message is_read created_at',
-    leads:'id client_id name phone status created_at',
+    leads:'id name status phone created_at client_id',
     faq_items:'id question answer sort_order published',site_reviews:'id author body sort_order published'
   };
   const counts=data=>Object.keys(tables).map(name=>({name,count:rows(data?.[name]).length}));
