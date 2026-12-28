@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <script src="accounts.js"></script><script src="management.js"></script><script src="firebase.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Корзина — AdDash</title>
+  <link rel="icon" type="image/svg+xml" href="new-mark.svg">
+  <link rel="stylesheet" href="new-site.css">
+  <link rel="stylesheet" href="new-checkout.css">
+  <script defer src="new-cart.js"></script>
+  <script defer src="new-site.js"></script>
+  <script defer src="new-checkout.js"></script>
+  <link rel="stylesheet" href="new-theme.css">
+  <script defer src="new-theme.js"></script>
+</head>
+<body>
+  <header data-header></header>
+  <main class="wrap page basket">
+    <div class="basket-heading">
+      <h1 class="title" id="basket-title">Корзина</h1>
+      <a class="link" href="new-services.html">К услугам</a>
+    </div>
+    <section id="empty" hidden>
+      <h2 class="subtitle">Корзина пуста</h2>
+      <p class="muted">Добавьте услуги из каталога, чтобы оформить заказ.</p>
+      <a class="btn" href="new-services.html">Выбрать услуги</a>
+    </section>
+    <div class="basket-body" hidden>
+      <section aria-label="Выбранные услуги">
+        <ul id="items"></ul>
+        <button id="clear" class="link" type="button">Очистить корзину</button>
+      </section>
+      <aside class="summary" aria-label="Оформление заказа">
+        <div class="total subtitle">Итого <output id="sum" aria-live="polite"></output></div>
+        <div id="buyer"><p class="muted">Загружаем данные…</p></div>
+        <p class="error" id="problem" role="alert"></p>
+      </aside>
+    </div>
+    <section id="result" hidden aria-live="polite">
+      <h2 class="subtitle" tabindex="-1"></h2>
+      <p class="muted">Оплатить заказ можно сейчас или в личном кабинете. Это демонстрация, деньги не спишутся.</p>
+      <div class="result-actions">
+        <button class="btn" id="pay" type="button">Оплатить</button>
+        <a class="btn btn-outline" href="new-cabinet.html#orders">Мои заказы</a>
+      </div>
+      <p role="alert" class="error"></p>
+    </section>
+    <dialog class="site-confirm" aria-labelledby="clear-title">
+      <h2 id="clear-title">Очистить корзину?</h2>
+      <form method="dialog">
+        <button class="btn btn-outline" value="cancel" autofocus>Отмена</button>
+        <button class="btn" value="clear">Очистить</button>
+      </form>
+    </dialog>
+  </main>
+  <footer data-footer></footer>
+</body>
+</html>

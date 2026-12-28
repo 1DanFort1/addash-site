@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <script src="accounts.js"></script><script src="management.js"></script><script src="firebase.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет — AdDash</title>
+  <link rel="stylesheet" href="new-site.css">
+  <link rel="stylesheet" href="new-accounts.css">
+  <script defer src="new-cart.js"></script>
+  <script defer src="new-site.js"></script>
+  <script type="module" src="new-accounts-cabinet.js"></script>
+  <link rel="stylesheet" href="new-theme.css">
+  <script defer src="new-theme.js"></script>
+</head>
+<body>
+  <header data-header></header>
+  <main class="wrap page account">
+    <div class="account-head">
+      <h1 class="title">Личный кабинет</h1>
+      <a class="account-name link" id="identity" href="#profile"></a>
+    </div>
+    <p id="access" role="status">Загружаем данные…</p>
+    <div id="workspace" hidden>
+      <nav class="account-nav" aria-label="Личный кабинет">
+        <a href="#orders">Мои заказы</a>
+        <a href="#profile">Профиль</a>
+        <a href="#chat">Чат с менеджером</a>
+      </nav>
+      <section data-panel="orders" aria-label="Мои заказы" hidden></section>
+      <section data-panel="profile" aria-label="Профиль" hidden>
+        <div id="profile-state"></div>
+        <form class="account-form" id="profile-form" hidden>
+          <label class="field">Имя
+            <input class="input" name="name" autocomplete="name" required>
+          </label>
+          <label class="field">Телефон
+            <input class="input" name="phone" type="tel" autocomplete="tel" required>
+          </label>
+          <label class="field account-wide">Электронная почта
+            <input class="input" name="email" type="email" autocomplete="email" required>
+          </label>
+          <label class="field account-wide">Новый пароль
+            <input class="input" name="password" type="password" autocomplete="new-password" minlength="6" aria-describedby="password-hint">
+            <small class="muted" id="password-hint">Минимум 6 символов. Оставьте поле пустым, чтобы сохранить текущий пароль.</small>
+          </label>
+          <p class="error account-wide" role="alert"></p>
+          <button class="btn account-wide" type="submit">Сохранить изменения</button>
+        </form>
+      </section>
+      <section data-panel="chat" aria-label="Чат с менеджером" hidden></section>
+    </div>
+  </main>
+  <footer data-footer></footer>
+</body>
+</html>

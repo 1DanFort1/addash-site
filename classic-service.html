@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <script src="accounts.js"></script><script src="management.js"></script><script src="firebase.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуга — AdDash</title>
+    <link href="classic-inter.css" rel="stylesheet">
+    <link rel="stylesheet" href="classic-style.css">
+    <style>
+        .service-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 120px 24px 80px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 32px;
+            color: var(--text-2);
+            text-decoration: none;
+        }
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+        }
+        .service-header {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+        .service-icon {
+            font-size: 64px;
+            background: var(--bg-card-2);
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 24px;
+        }
+        .service-title h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .service-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .service-description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-2);
+            margin-bottom: 32px;
+        }
+        .service-features {
+            margin-bottom: 32px;
+        }
+        .service-features h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .service-features ul {
+            list-style: none;
+            padding: 0;
+        }
+        .service-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-2);
+        }
+        .service-target-audience,
+        .service-result,
+        .service-process {
+            margin-bottom: 32px;
+        }
+        .service-target-audience h3,
+        .service-result h3,
+        .service-process h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .service-target-audience p,
+        .service-result p,
+        .service-process p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-2);
+        }
+        .btn-cart {
+            background: var(--accent);
+            color: var(--accent-dark);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+            color: var(--text-3);
+        }
+        .btn-login, .btn-cart {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            background: var(--bg-card-2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            text-decoration: none;
+            transition: all var(--tr);
+            cursor: pointer;
+        }
+        .btn-cabinet {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            background: var(--bg-card-2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            text-decoration: none;
+            transition: all var(--tr);
+            cursor: pointer;
+        }
+    </style>
+  <link rel="stylesheet" href="classic-theme.css">
+  <script defer src="classic-theme.js"></script>
+</head>
+<body>
+
+<header class="header" id="top">
+    <div class="container header__inner">
+        <a href="classic-index.html" class="logo" style="display:flex;align-items:center;gap:10px;">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect width="40" height="40" rx="10" fill="url(#lg1)"/>
+                <rect x="8" y="24" width="5" height="10" rx="2" fill="white" opacity="0.9"/>
+                <rect x="17" y="18" width="5" height="16" rx="2" fill="white" opacity="0.9"/>
+                <rect x="26" y="12" width="5" height="22" rx="2" fill="white" opacity="0.9"/>
+                <polyline points="10,22 19,15 28,10" stroke="#a5f3fc" stroke-width="2"/>
+                <circle cx="10" cy="22" r="2" fill="#a5f3fc"/>
+                <circle cx="19" cy="15" r="2" fill="#a5f3fc"/>
+                <circle cx="28" cy="10" r="2" fill="#a5f3fc"/>
+                <defs><linearGradient id="lg1" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient></defs>
+            </svg>
+            <div class="logo__text">
+                <div class="logo__name">AdDash by 1kside</div>
+                <div class="logo__sub">Маркетинговое агентство</div>
+            </div>
+        </a>
+        <nav class="nav" id="nav">
+            <a href="classic-index.html" class="nav__link">Главная</a>
+            <a href="classic-services.html" class="nav__link">Услуги</a>
+            <a href="classic-index.html#why-us" class="nav__link">О нас</a>
+            <a href="classic-index.html#faq" class="nav__link">FAQ</a>
+        </nav>
+        <div class="header__controls">
+            <a href="classic-cabinet.html" class="btn-cabinet" id="cabinetBtn" style="display:none;">Кабинет</a>
+            <a href="classic-login.html" class="btn-login" id="loginBtn">Войти</a>
+            <a href="classic-cart.html" class="btn-cart" id="cartBtn">Корзина <span class="cart-count is-hidden" id="cartCount">0</span></a>
+            <button class="theme-toggle" id="themeToggle">☀️</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="service-container" id="serviceContent">
+        <a href="classic-services.html" class="back-link">← Назад к услугам</a>
+        <div id="content">Загрузка...</div>
+    </div>
+</main>
+
+<script src="classic-cart.js"></script>
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const serviceId = urlParams.get('id');
+
+    if (!serviceId) {
+        document.getElementById('content').innerHTML = '<div class="empty-state">Услуга не указана</div>';
+    }
+
+    async function loadService() {
+        try {
+            const response = await fetch(`/api/services/get-one.php?id=${serviceId}`);
+            const service = await response.json();
+
+            if (service.error) {
+                document.getElementById('content').innerHTML = '<div class="empty-state">Услуга не найдена</div>';
+                return;
+            }
+
+            const features = service.features ? service.features.split(';').map(f => `<li>${escapeHtml(f)}</li>`).join('') : '<li>Нет данных</li>';
+
+            const html = `
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">${escapeHtml(service.icon || '')}</div>
+                        <div class="service-title">
+                            <h1>${escapeHtml(service.name)}</h1>
+                            <div class="service-price">${formatMoney(service.price)} ₽ / мес</div>
+                        </div>
+                    </div>
+                    <div class="service-description">
+                        ${escapeHtml(service.description)}
+                    </div>
+                    <div class="service-features">
+                        <h3>Что входит в услугу</h3>
+                        <ul>${features}</ul>
+                    </div>
+                    ${service.target_audience ? `
+<div class="service-target-audience">
+    <h3>Для кого подходит</h3>
+    <p>${escapeHtml(service.target_audience)}</p>
+</div>
+` : ''}
+${service.result ? `
+<div class="service-result">
+    <h3>Результат</h3>
+    <p>${escapeHtml(service.result)}</p>
+</div>
+` : ''}
+${service.process ? `
+<div class="service-process">
+    <h3>Процесс работы</h3>
+    <p>${escapeHtml(service.process)}</p>
+</div>
+` : ''}
+                    <button class="btn-cart" id="addToCartBtn">В корзину</button>
+                </div>
+            `;
+            document.getElementById('content').innerHTML = html;
+
+            document.getElementById('addToCartBtn').addEventListener('click', () => {
+                if (window.Cart) {
+                    Cart.addToCart({ id: service.id, name: service.name, price: service.price, icon: service.icon });
+                } else {
+                    alert('Корзина не загружена');
+                }
+            });
+
+        } catch (err) {
+            document.getElementById('content').innerHTML = '<div class="empty-state">Ошибка загрузки</div>';
+        }
+    }
+
+    function formatMoney(amount) {
+        return new Intl.NumberFormat('ru-RU').format(amount);
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return String(str).replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    loadService();
+
+    async function checkAuth() {
+        try {
+            const response = await fetch('/api/auth/check-client.php');
+            const data = await response.json();
+            const loginBtn = document.getElementById('loginBtn');
+            const cabinetBtn = document.getElementById('cabinetBtn');
+            
+            if (data.authenticated) {
+                if (loginBtn) loginBtn.style.display = 'none';
+                if (cabinetBtn) {
+                    cabinetBtn.style.display = 'inline-flex';
+                    cabinetBtn.textContent = data.name || 'Кабинет';
+                }
+            } else {
+                if (loginBtn) loginBtn.style.display = 'inline-flex';
+                if (cabinetBtn) cabinetBtn.style.display = 'none';
+            }
+        } catch(err) {}
+    }
+    checkAuth();
+
+    if (window.Cart) Cart.updateCartCount();
+
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlTag = document.documentElement;
+    if (themeToggle) {
+        const saved = localStorage.getItem('prodv-theme');
+        if (saved) htmlTag.setAttribute('data-theme', saved);
+        themeToggle.addEventListener('click', () => {
+            const next = htmlTag.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            htmlTag.setAttribute('data-theme', next);
+            localStorage.setItem('prodv-theme', next);
+            themeToggle.textContent = next === 'dark' ? '🌙' : '☀️';
+        });
+    }
+</script>
+</body>
+</html>

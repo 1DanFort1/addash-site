@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <script src="accounts.js"></script><script src="management.js"></script><script src="firebase.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — AdDash</title>
+  <link rel="icon" type="image/svg+xml" href="new-mark.svg">
+  <link rel="stylesheet" href="new-site.css">
+  <link rel="stylesheet" href="new-checkout.css">
+  <script defer src="new-cart.js"></script>
+  <script defer src="new-site.js"></script>
+  <script defer src="new-auth.js"></script>
+  <link rel="stylesheet" href="new-theme.css">
+  <script defer src="new-theme.js"></script>
+</head>
+<body>
+  <header data-header></header>
+  <main class="wrap page access">
+    <div class="access-photo"><img src="new-campaign.webp" alt="" width="1774" height="887"></div>
+    <div class="access-form">
+      <h1 class="title">Вход</h1>
+      <p class="muted">Нет аккаунта? <a class="link" href="new-register.html" id="alternate">Зарегистрироваться</a></p>
+      <form id="auth" method="post">
+        <label class="field">Электронная почта или логин
+          <input class="input" type="text" name="email" autocomplete="username" autocapitalize="off" maxlength="254" required>
+        </label>
+        <div class="field">
+          <label for="password">Пароль</label>
+          <div class="password-field">
+            <input id="password" class="input" type="password" name="password" required autocomplete="current-password">
+            <button type="button" aria-controls="password" aria-label="Показать пароль" id="reveal">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M1.5 12S5 4.8 12 4.8 22.5 12 22.5 12 19 19.2 12 19.2 1.5 12 1.5 12Z"/>
+                <circle cx="12" cy="12" r="3.1"/><path id="slash" d="M3 3l18 18" visibility="hidden"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p class="error" role="alert"></p>
+        <button class="btn" type="submit">Войти</button>
+      </form>
+    </div>
+  </main>
+  <footer data-footer></footer>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <script src="accounts.js"></script><script src="management.js"></script><script src="firebase.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Панель менеджера — AdDash</title>
+  <link rel="stylesheet" href="new-site.css">
+  <link rel="stylesheet" href="new-accounts.css">
+  <script defer src="new-cart.js"></script>
+  <script defer src="new-site.js"></script>
+  <script type="module" src="new-accounts-manager.js"></script>
+  <link rel="stylesheet" href="new-theme.css">
+  <script defer src="new-theme.js"></script>
+</head>
+<body>
+  <header data-header></header>
+  <main class="wrap page account">
+    <div class="account-head">
+      <h1 class="title">Панель менеджера</h1>
+      <div class="account-actions" style="flex-wrap:wrap">
+        <span class="account-name muted" id="identity"></span>
+        <a class="btn btn-sm btn-outline" href="new-database.html" id="database-link" hidden>База данных →</a>
+      </div>
+    </div>
+    <p id="access" role="status">Загружаем данные…</p>
+    <div id="workspace" hidden>
+      <nav class="account-nav" aria-label="Панель менеджера">
+        <a href="#stats">Сводка</a>
+        <a href="#orders">Заказы</a>
+        <a href="#clients">Клиенты</a>
+        <a href="#chats">Чаты</a>
+        <a href="#services">Услуги</a>
+        <a href="#content">Сайт</a>
+      </nav>
+      <section data-panel="stats" aria-label="Сводка" hidden>
+        <div id="metrics"></div>
+        <div class="account-bar">
+          <h2>Последние заказы</h2>
+          <a class="link" href="#orders">Все заказы</a>
+        </div>
+        <div id="recent-orders"></div>
+      </section>
+      <section data-panel="orders" aria-label="Заказы" hidden>
+        <form class="account-filters" id="filters" role="search">
+          <input class="input" type="search" name="search" aria-label="Имя или телефон клиента" placeholder="Имя или телефон клиента">
+          <select class="input" name="status" aria-label="Статус заказа">
+            <option value="">Все статусы</option>
+            <option value="new">Новые</option>
+            <option value="paid">Оплаченные</option>
+            <option value="processing">В обработке</option>
+            <option value="completed">Выполненные</option>
+            <option value="cancelled">Отменённые</option>
+          </select>
+          <button type="submit" class="btn">Найти</button>
+          <button type="reset" class="link">Сбросить</button>
+        </form>
+        <div id="all-orders"></div>
+      </section>
+      <section data-panel="clients" aria-label="Клиенты" hidden></section>
+      <section data-panel="chats" aria-label="Чаты" hidden></section>
+      <section data-panel="services" aria-label="Услуги" hidden>
+        <div class="account-bar">
+          <a class="link" href="new-services.html">Перейти в каталог</a>
+          <button class="btn" type="button" id="add-service">Добавить услугу</button>
+        </div>
+        <div id="service-list"></div>
+      </section>
+      <section data-panel="content" aria-label="Содержание главной страницы" hidden></section>
+    </div>
+  </main>
+  <dialog class="account-dialog account-editor" id="service-editor" aria-labelledby="editor-heading">
+    <form class="account-form">
+      <div class="account-wide account-bar">
+        <h2 id="editor-heading">Добавить услугу</h2>
+        <button type="button" data-close aria-label="Закрыть"></button>
+      </div>
+      <label class="field">Название
+        <input class="input" name="name" required autofocus>
+      </label>
+      <label class="field">Цена, ₽ в месяц
+        <input class="input" name="price" type="number" min="1" step="1" inputmode="numeric" required>
+      </label>
+      <label class="field account-wide">Описание
+        <textarea class="input" name="description" rows="2" required></textarea>
+      </label>
+      <label class="field account-wide">Состав услуги
+        <textarea class="input" name="features" rows="2" placeholder="Разделяйте пункты точкой с запятой"></textarea>
+      </label>
+      <label class="field">Для кого
+        <textarea class="input" name="targetAudience" rows="2"></textarea>
+      </label>
+      <label class="field">Результат
+        <textarea class="input" name="result" rows="2"></textarea>
+      </label>
+      <label class="field account-wide">Процесс работы
+        <textarea class="input" name="process" rows="2"></textarea>
+      </label>
+      <p class="error account-wide" role="alert"></p>
+      <div class="account-choices account-wide">
+        <button type="button" class="btn btn-outline" data-cancel>Отмена</button>
+        <button type="submit" class="btn">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="account-dialog account-editor" id="content-editor" aria-labelledby="content-heading">
+    <form class="account-form">
+      <div class="account-wide account-bar">
+        <h2 id="content-heading">Изменить запись</h2>
+        <button type="button" data-close aria-label="Закрыть"></button>
+      </div>
+      <label class="field account-wide">
+        <span data-label-first></span>
+        <input class="input" data-first required autofocus>
+      </label>
+      <label class="field account-wide">
+        <span data-label-second></span>
+        <textarea class="input" data-second rows="5" maxlength="5000" required></textarea>
+      </label>
+      <label class="field">Порядок показа
+        <input class="input" name="sort_order" type="number" min="0" max="999999" step="1" inputmode="numeric" required>
+        <small class="muted">Меньшие номера идут первыми.</small>
+      </label>
+      <label class="account-publish">
+        <input name="published" type="checkbox">Показывать на главной
+      </label>
+      <p class="error account-wide" role="alert"></p>
+      <div class="account-choices account-wide">
+        <button type="button" class="btn btn-outline" data-cancel>Отмена</button>
+        <button type="submit" class="btn">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+  <footer data-footer></footer>
+</body>
+</html>

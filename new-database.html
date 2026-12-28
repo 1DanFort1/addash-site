@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <script src="accounts.js"></script><script src="management.js"></script><script src="firebase.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>База данных — AdDash</title>
+  <link rel="stylesheet" href="new-database-view.css">
+  <link rel="stylesheet" href="new-theme.css">
+  <script src="new-theme.js" defer></script>
+  <script src="new-database-view.js" defer></script>
+</head>
+<body>
+  <header class="db-header">
+    <div class="db-width db-bar">
+      <a href="new-index.html" class="db-logo">AdDash</a>
+      <a href="new-manager.html" class="db-link">← Вернуться в панель</a>
+      <div data-db-theme></div>
+    </div>
+  </header>
+  <main class="db-width db-main">
+    <div class="db-bar db-heading">
+      <h1>База данных</h1>
+      <button type="button" class="db-button" id="refresh" hidden>
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M17 3v6h-6M17 9a7 7 0 1 0-1.6 5"></path>
+        </svg>
+        Обновить
+      </button>
+    </div>
+    <div id="notice" role="status">
+      <span id="notice-text">Проверяем доступ…</span>
+      <a class="db-link" id="login" href="new-login.html" hidden>Войти</a>
+      <button type="button" class="db-button" id="retry" hidden>Повторить</button>
+    </div>
+    <div id="workspace" hidden>
+      <aside>
+        <div class="db-bar db-index">Таблицы <span id="table-count"></span></div>
+        <nav id="tables" aria-label="Таблицы базы данных"></nav>
+        <select id="table-select" aria-label="Выберите таблицу"></select>
+      </aside>
+      <section class="db-sheet" aria-labelledby="table-heading">
+        <div class="db-bar db-tools">
+          <div>
+            <h2 id="table-heading"></h2>
+            <code id="table-code"></code>
+          </div>
+          <form id="filters" role="search">
+            <input id="search" type="search" placeholder="Поиск по таблице" aria-label="Поиск по таблице" maxlength="250" autocomplete="off">
+            <button type="submit" class="db-button primary">Найти</button>
+          </form>
+        </div>
+        <p id="hint"></p>
+        <div id="grid" tabindex="0" role="region" aria-label="Записи таблицы"></div>
+        <div class="db-bar db-pages">
+          <span id="range" role="status"></span>
+          <div class="db-bar db-pager">
+            <button type="button" id="previous" class="db-button" aria-label="Предыдущая страница">←</button>
+            <span id="page"></span>
+            <button type="button" id="next" class="db-button" aria-label="Следующая страница">→</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog class="db-detail" id="detail" aria-labelledby="detail-title">
+    <div class="db-bar">
+      <h2 id="detail-title"></h2>
+      <form method="dialog"><button class="db-button" autofocus>Закрыть</button></form>
+    </div>
+    <dl id="record"></dl>
+  </dialog>
+</body>
+</html>

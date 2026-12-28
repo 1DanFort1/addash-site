@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <script src="accounts.js"></script><script src="management.js"></script><script src="firebase.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина — AdDash by 1kside</title>
+    <link href="classic-inter.css" rel="stylesheet">
+    <link rel="stylesheet" href="classic-style.css">
+    <style>
+        /* Основные стили */
+        .cart-container { max-width: 1200px; margin: 0 auto; padding: 120px 24px 80px; }
+        .cart-title { font-size: 32px; font-weight: 800; margin-bottom: 32px; color: var(--text); }
+        .cart-empty { text-align: center; padding: 80px 20px; background: var(--bg-card); border-radius: 24px; color: var(--text-3); }
+        .cart-table { width: 100%; border-collapse: collapse; background: var(--bg-card); border-radius: 20px; overflow: hidden; box-shadow: var(--sh-sm); }
+        .cart-table th { background: var(--bg-card-2); padding: 16px; text-align: left; font-weight: 700; color: var(--text-2); border-bottom: 1px solid var(--border); }
+        .cart-table td { padding: 16px; color: var(--text); border-bottom: 1px solid var(--border); vertical-align: middle; }
+        .cart-item-name { display: flex; align-items: center; gap: 12px; }
+        .cart-quantity { display: flex; align-items: center; gap: 10px; }
+        .cart-quantity button { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); cursor: pointer; font-size: 18px; font-weight: 700; color: var(--text); transition: all 0.2s; }
+        .cart-quantity button:hover { background: var(--blue-500); color: white; border-color: var(--blue-500); }
+        .cart-remove { background: none; border: none; cursor: pointer; font-size: 20px; color: var(--text-3); }
+        .cart-remove:hover { color: #ef4444; }
+        .cart-total { margin-top: 24px; text-align: right; font-size: 24px; font-weight: 800; color: var(--text); }
+        .cart-actions { display: flex; justify-content: space-between; margin-top: 32px; gap: 16px; flex-wrap: wrap; }
+        .btn-outline { background: transparent; border: 2px solid var(--border); color: var(--text); }
+        @media (max-width: 768px) { .cart-container { padding: 100px 16px 60px; } .cart-table th, .cart-table td { padding: 12px; } }
+
+        /* Модальное окно */
+        .modal-confirm {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+        .modal-confirm__content {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 32px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+        .modal-confirm__btns {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 24px;
+        }
+
+        /* Кнопка Очистить — финальные стили */
+        .modal-confirm__btns #confirmOkBtn {
+            background: #ffffff !important;
+            color: #000000 !important;
+            border: 1px solid #cccccc !important;
+        }
+        [data-theme="dark"] .modal-confirm__btns #confirmOkBtn {
+            background: #2a2a2a !important;
+            color: #ffffff !important;
+            border: 1px solid #555555 !important;
+        }
+        /* Кнопка "Перейти к услугам" — адаптация под тему */
+.cart-empty a {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+[data-theme="light"] .cart-empty a {
+    background: #ffffff;
+    color: #000000;
+    border: 1px solid #cccccc;
+}
+
+[data-theme="light"] .cart-empty a:hover {
+    background: #f0f0f0;
+    border-color: #000000;
+}
+
+[data-theme="dark"] .cart-empty a {
+    background: #2a2a2a;
+    color: #ffffff;
+    border: 1px solid #555555;
+}
+
+[data-theme="dark"] .cart-empty a:hover {
+    background: #3a3a3a;
+    border-color: #ffffff;
+}
+    </style>
+  <link rel="stylesheet" href="classic-theme.css">
+  <script defer src="classic-theme.js"></script>
+</head>
+<body>
+
+<header class="header" id="top">
+    <div class="container header__inner">
+        <a href="classic-index.html" class="logo">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect width="40" height="40" rx="10" fill="url(#lg1)"/>
+                <rect x="8" y="24" width="5" height="10" rx="2" fill="white" opacity="0.9"/>
+                <rect x="17" y="18" width="5" height="16" rx="2" fill="white" opacity="0.9"/>
+                <rect x="26" y="12" width="5" height="22" rx="2" fill="white" opacity="0.9"/>
+                <polyline points="10,22 19,15 28,10" stroke="#a5f3fc" stroke-width="2"/>
+                <circle cx="10" cy="22" r="2" fill="#a5f3fc"/>
+                <circle cx="19" cy="15" r="2" fill="#a5f3fc"/>
+                <circle cx="28" cy="10" r="2" fill="#a5f3fc"/>
+                <defs><linearGradient id="lg1" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient></defs>
+            </svg>
+            <div class="logo__text">
+                <div class="logo__name">AdDash by 1kside</div>
+                <div class="logo__sub">Маркетинговое агентство</div>
+            </div>
+        </a>
+        <nav class="nav" id="nav">
+            <a href="classic-index.html" class="nav__link">Главная</a>
+            <a href="classic-services.html" class="nav__link">Услуги</a>
+            <a href="classic-index.html#why-us" class="nav__link">О нас</a>
+            <a href="classic-index.html#faq" class="nav__link">FAQ</a>
+        </nav>
+        <div class="header__controls">
+            <a href="classic-cabinet.html" class="btn-cabinet" id="cabinetBtn" style="display:none;">Кабинет</a>
+            <a href="classic-login.html" class="btn-login" id="loginBtn">Войти</a>
+            <a href="classic-cart.html" class="btn-cart" id="cartBtn">Корзина <span class="cart-count is-hidden" id="cartCount">0</span></a>
+            <button class="theme-toggle" id="themeToggle">☀️</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="cart-container">
+        <h1 class="cart-title">Корзина</h1>
+        <div id="cartContent">Загрузка...</div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer__inner">
+        <div class="footer__brand">AdDash by 1kside</div>
+        <p class="footer__copy">© 2026 AdDash by 1kside</p>
+        <div class="footer__contacts"><a href="classic-cabinet.html#chat" style="color:#fff">Чат с поддержкой</a></div>
+    </div>
+</footer>
+
+<!-- Модальное окно очистки корзины -->
+<div id="confirmModal" class="modal-confirm" style="display: none;">
+    <div class="modal-confirm__content">
+        <h3>Очистить корзину?</h3>
+        <p>Все товары будут удалены. Это действие нельзя отменить.</p>
+        <div class="modal-confirm__btns">
+            <button id="confirmCancelBtn" class="btn btn-outline">Отмена</button>
+            <button id="confirmOkBtn" class="btn">Очистить</button>
+        </div>
+    </div>
+</div>
+
+<script src="classic-cart.js"></script>
+<script>
+    function formatMoney(amount) { return new Intl.NumberFormat('ru-RU').format(amount); }
+    function escapeHtml(str) { if (!str) return ''; return String(str).replace(/[&<>]/g, m => m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;')); }
+
+    function renderCart() {
+        const cart = Cart.getCart();
+        const container = document.getElementById('cartContent');
+        if (!cart.length) {
+            container.innerHTML = `<div class="cart-empty">Корзина пуста<br><br><a href="classic-services.html">Перейти к услугам</a></div>`;
+            return;
+        }
+        let html = `<table class="cart-table"><thead><tr><th>Товар</th><th>Цена</th><th>Количество</th><th>Сумма</th><th></th></tr></thead><tbody>`;
+        let total = 0;
+        cart.forEach(item => {
+            const sum = item.price * item.quantity;
+            total += sum;
+            html += `<tr><td>${escapeHtml(item.name)}</td><td>${formatMoney(item.price)} ₽</td>
+            <td><div class="cart-quantity"><button class="qty-minus" data-id="${item.id}">−</button><span>${item.quantity}</span><button class="qty-plus" data-id="${item.id}">+</button></div></td>
+            <td>${formatMoney(sum)} ₽</td><td><button class="cart-remove" data-id="${item.id}">🗑</button></td></tr>`;
+        });
+        html += `</tbody></table><div class="cart-total">Итого: ${formatMoney(total)} ₽</div>
+        <div class="cart-actions"><button class="btn btn-outline" id="clearCartBtn">Очистить корзину</button><button class="btn btn-primary" id="checkoutBtn">Оформить заказ →</button></div>`;
+        container.innerHTML = html;
+
+        document.querySelectorAll('.qty-minus').forEach(btn => btn.onclick = () => { Cart.updateQuantity(parseInt(btn.dataset.id), (cart.find(i => i.id == btn.dataset.id)?.quantity||1)-1); renderCart(); Cart.updateCartCount(); });
+        document.querySelectorAll('.qty-plus').forEach(btn => btn.onclick = () => { Cart.updateQuantity(parseInt(btn.dataset.id), (cart.find(i => i.id == btn.dataset.id)?.quantity||0)+1); renderCart(); Cart.updateCartCount(); });
+        document.querySelectorAll('.cart-remove').forEach(btn => btn.onclick = () => { Cart.removeFromCart(parseInt(btn.dataset.id)); renderCart(); Cart.updateCartCount(); });
+        document.getElementById('clearCartBtn')?.addEventListener('click', () => showConfirmModal(() => { Cart.clearCart(); renderCart(); Cart.updateCartCount(); }));
+        document.getElementById('checkoutBtn')?.addEventListener('click', submitOrder);
+    }
+function showAuthModal() {
+    if (document.getElementById('authModal')) return;
+    const modal = document.createElement('div');
+    modal.id = 'authModal';
+    modal.className = 'modal-confirm';
+    modal.innerHTML = `
+        <div class="modal-confirm__content">
+            <h3>Требуется авторизация</h3>
+            <p>Войдите или зарегистрируйтесь</p>
+            <div class="modal-confirm__btns">
+                <button class="btn btn-outline" id="authModalLoginBtn">Войти</button>
+                <button class="btn btn-primary" id="authModalRegisterBtn">Регистрация</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+    modal.style.display = 'flex';
+    document.getElementById('authModalLoginBtn').onclick = () => window.location.href = 'classic-login.html?redirect=classic-cart.html';
+    document.getElementById('authModalRegisterBtn').onclick = () => window.location.href = 'classic-register.html?redirect=classic-cart.html';
+}
+    function showConfirmModal(onConfirm) {
+        const modal = document.getElementById('confirmModal');
+        if (!modal) return;
+        modal.style.display = 'flex';
+        const ok = document.getElementById('confirmOkBtn');
+        const cancel = document.getElementById('confirmCancelBtn');
+        const close = () => modal.style.display = 'none';
+        ok.onclick = () => { close(); if (onConfirm) onConfirm(); };
+        cancel.onclick = close;
+        modal.onclick = (e) => { if (e.target === modal) close(); };
+    }
+function showPaymentModal(orderId) {
+    let modal = document.getElementById('paymentModal');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'paymentModal';
+        modal.className = 'modal-confirm';
+        modal.innerHTML = `
+            <div class="modal-confirm__content">
+                <h3>Заказ оформлен!</h3>
+                <p>Номер заказа: <strong>${orderId}</strong></p>
+                <div class="modal-confirm__btns">
+                    <button class="btn btn-outline" id="paymentLaterBtn">В личный кабинет</button>
+                    <button class="btn btn-primary" id="paymentNowBtn">Оплатить сейчас</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    }
+    modal.style.display = 'flex';
+    
+    document.getElementById('paymentLaterBtn').onclick = () => {
+        modal.style.display = 'none';
+        window.location.href = 'classic-cabinet.html';
+    };
+    
+    document.getElementById('paymentNowBtn').onclick = async () => {
+        modal.style.display = 'none';
+        
+        // Анимация оплаты (как в личном кабинете)
+        const overlay = document.createElement('div');
+        overlay.className = 'payment-overlay';
+        overlay.innerHTML = `
+            <div class="payment-spinner"></div>
+            <div class="payment-text">Обработка платежа...</div>
+        `;
+        document.body.appendChild(overlay);
+        
+        // Имитация задержки
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        
+        try {
+            const response = await fetch('/api/orders/pay-order.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ order_id: parseInt(orderId) })
+            });
+            const data = await response.json();
+            if (!data.success) {
+                overlay.remove();
+                alert(data.error || 'Не удалось подтвердить оплату');
+                window.location.href = 'classic-cabinet.html';
+                return;
+            }
+            overlay.innerHTML = `
+                <div class="payment-success">
+                    <div class="checkmark">✅</div>
+                    <div class="payment-text" style="margin-top: 20px;">Оплата прошла успешно!</div>
+                </div>
+            `;
+            
+            await new Promise(resolve => setTimeout(resolve, 1500));
+            overlay.remove();
+            
+            window.location.href = 'classic-cabinet.html';
+        } catch (err) {
+            overlay.remove();
+            console.error('Ошибка соединения:', err);
+            window.location.href = 'classic-cabinet.html';
+        }
+    };
+}
+    async function submitOrder() {
+
+    
+    const cart = Cart.getCart();
+
+    
+    if (!cart.length) {
+        alert('Корзина пуста');
+        return;
+    }
+    
+    const authResponse = await fetch('/api/auth/check-client.php');
+    const authData = await authResponse.json();
+    if (!authData.authenticated) {
+        showAuthModal();
+        return;
+    }
+    
+    let phone = '';
+    try {
+        const profileResponse = await fetch('/api/client/get-profile.php');
+        const profileData = await profileResponse.json();
+        if (profileData.phone && profileData.phone.trim() !== '') {
+            phone = profileData.phone;
+        }
+    } catch(e) {}
+    
+    // Если телефон всё ещё пустой — ставим заглушку
+    if (!phone) phone = 'Не указан';
+    
+    const orderData = {
+        name: authData.name,
+        email: authData.email,
+        phone: phone,
+        items: cart,
+        total: Cart.getCartTotal()
+    };
+
+    
+    const btn = document.getElementById('checkoutBtn');
+    if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Оформление...';
+    }
+    
+    try {
+        const response = await fetch('/api/orders/create.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(orderData)
+        });
+        const data = await response.json();
+
+        
+        if (data.success) {
+            Cart.clearCart();
+            Cart.updateCartCount();
+            showPaymentModal(data.order_id);
+        } else {
+            alert('Ошибка: ' + (data.error || 'Ошибка оформления'));
+        }
+    } catch (err) {
+        console.error('Ошибка fetch:', err);
+        alert('Ошибка соединения с сервером');
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Оформить заказ →';
+        }
+    }
+}
+
+    renderCart();
+    Cart.updateCartCount();
+
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlTag = document.documentElement;
+    if (themeToggle) {
+        const saved = localStorage.getItem('prodv-theme');
+        if (saved) htmlTag.setAttribute('data-theme', saved);
+        themeToggle.addEventListener('click', () => {
+            const next = htmlTag.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            htmlTag.setAttribute('data-theme', next);
+            localStorage.setItem('prodv-theme', next);
+            themeToggle.textContent = next === 'dark' ? '🌙' : '☀️';
+        });
+    }
+</script>
+<script>
+</script>
+<script>
+    // Проверка авторизации для корзины
+    async function checkCartAuth() {
+        try {
+            const response = await fetch('/api/auth/check-client.php');
+            const data = await response.json();
+            
+            const loginBtn = document.getElementById('loginBtn');
+            const cabinetBtn = document.getElementById('cabinetBtn');
+            
+            if (data.authenticated) {
+                if (loginBtn) loginBtn.style.display = 'none';
+                if (cabinetBtn) {
+                    cabinetBtn.style.display = 'inline-flex';
+                    cabinetBtn.textContent = data.name || 'Кабинет';
+                }
+            } else {
+                if (loginBtn) loginBtn.style.display = 'inline-flex';
+                if (cabinetBtn) cabinetBtn.style.display = 'none';
+            }
+        } catch (err) {
+            console.error('Ошибка проверки авторизации:', err);
+        }
+    }
+    
+    checkCartAuth();
+</script>
+</body>
+</html>

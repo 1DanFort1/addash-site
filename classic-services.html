@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <script src="accounts.js"></script><script src="management.js"></script><script src="firebase.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги — AdDash</title>
+    <link href="classic-inter.css" rel="stylesheet">
+    <link rel="stylesheet" href="classic-style.css">
+  <link rel="stylesheet" href="classic-theme.css">
+  <script defer src="classic-theme.js"></script>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header__inner">
+        <a href="classic-index.html" class="logo">
+            <div class="logo__text">
+                <span class="logo__name">AdDash by 1kside</span>
+                <span class="logo__sub">Маркетинговое агентство</span>
+            </div>
+        </a>
+        <nav class="nav" id="nav">
+            <a href="classic-index.html" class="nav__link">Главная</a>
+            <a href="classic-services.html" class="nav__link">Услуги</a>
+            <a href="classic-index.html#why-us" class="nav__link">О нас</a>
+            <a href="classic-index.html#faq" class="nav__link">FAQ</a>
+        </nav>
+        <div class="header__controls">
+    <a href="classic-login.html" class="btn-login" id="loginBtn">Войти</a>
+    <a href="classic-cabinet.html" class="btn-cabinet" id="cabinetBtn" style="display: none;">Кабинет</a>
+    <a href="classic-cart.html" class="btn-cart" id="cartBtn">
+        Корзина
+        <span class="cart-count is-hidden" id="cartCount">0</span>
+    </a>
+    <button class="theme-toggle" id="themeToggle">
+        <span class="theme-toggle__sun">☀️</span>
+        <span class="theme-toggle__moon">🌙</span>
+    </button>
+</div>
+    </div>
+</header>
+
+<main>
+    <div class="container" style="padding: 120px 24px 80px;">
+        <h1 class="sec-title" style="margin-bottom: 48px;">Каталог услуг</h1>
+        <div id="servicesList"></div>
+    </div>
+</main>
+
+<script src="classic-cart.js"></script>
+<script>
+    // Загрузка услуг
+    async function loadServices() {
+        const response = await fetch('/api/services/get.php');
+        const services = await response.json();
+        const container = document.getElementById('servicesList');
+
+        if (!services.length) {
+            container.innerHTML = '<div class="empty-state">Услуги временно недоступны</div>';
+            return;
+        }
+
+        let html = '<div class="services-grid">';
+        services.forEach(service => {
+            html += `
+                <div class="svc-card">
+                    <div class="svc-card__head">
+                        <div class="svc-card__icon" style="display: none;"></div>
+                    </div>
+                    <h3 class="svc-card__title">
+                        <a href="classic-service.html?id=${service.id}" style="text-decoration: none; color: inherit;">${escapeHtml(service.name)}</a>
+                    </h3>
+                    <p class="svc-card__desc">${escapeHtml(service.description)}</p>
+                    <ul class="svc-card__list">
+                        ${service.features ? service.features.split(';').map(f => `<li>${escapeHtml(f)}</li>`).join('') : '<li>Нет данных</li>'}
+                    </ul>
+                    <div class="svc-card__footer">
+                        <div class="svc-card__price">
+                            <strong>${formatMoney(service.price)} ₽</strong>
+                            <span>/ мес</span>
+                        </div>
+                        <button class="btn btn--primary btn--sm add-to-cart" data-id="${service.id}" data-name="${escapeHtml(service.name)}" data-price="${service.price}">В корзину</button>
+                    </div>
+                </div>
+            `;
+        });
+        html += '</div>';
+        container.innerHTML = html;
+
+        // Добавляем в корзину
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = parseInt(btn.dataset.id);
+                const name = btn.dataset.name;
+                const price = Number(btn.dataset.price);
+                if (window.Cart) {
+                    Cart.addToCart({ id, name, price });
+                }
+            });
+        });
+    }
+
+    function formatMoney(amount) {
+        return new Intl.NumberFormat('ru-RU').format(amount);
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return String(str).replace(/[&<>"]/g, function(m) {
+            if (m === '"') return '&quot;';
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    loadServices();
+
+    // Счётчик корзины
+    if (window.Cart) {
+        Cart.updateCartCount();
+    }
+
+    // Тема
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlTag = document.documentElement;
+    if (themeToggle) {
+        const saved = localStorage.getItem('prodv-theme');
+        if (saved) htmlTag.setAttribute('data-theme', saved);
+        themeToggle.addEventListener('click', () => {
+            const next = htmlTag.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            htmlTag.setAttribute('data-theme', next);
+            localStorage.setItem('prodv-theme', next);
+        });
+    }
+</script>
+<script>
+    // Проверка авторизации на странице услуг
+    async function checkClientAuth() {
+        try {
+            const response = await fetch('/api/auth/check-client.php');
+            const data = await response.json();
+            
+            const loginBtn = document.getElementById('loginBtn');
+            const cabinetBtn = document.getElementById('cabinetBtn');
+            
+            if (data.authenticated) {
+                if (loginBtn) loginBtn.style.display = 'none';
+                if (cabinetBtn) {
+                    cabinetBtn.style.display = 'inline-flex';
+                    cabinetBtn.textContent = data.name || 'Кабинет';
+                }
+            } else {
+                if (loginBtn) loginBtn.style.display = 'inline-flex';
+                if (cabinetBtn) cabinetBtn.style.display = 'none';
+            }
+        } catch (err) {
+            console.error('Ошибка проверки авторизации:', err);
+        }
+    }
+    
+    checkClientAuth();
+</script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+/* Первый экран */
+.campaign {
+  --bg: #fff;
+  --ink: #111310;
+  --photo-height: clamp(390px, 43vw, 740px);
+  --photo-width: calc(2 * var(--photo-height));
+  --sky: clamp(20px, 2.4vw, 36px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--ink);
+  background: #91bde0 url("new-campaign.webp") left top / 240% 100% no-repeat;
+}
+.campaign-photo, .campaign::before {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0 auto;
+  width: min(var(--photo-width), 100%);
+  height: var(--photo-height);
+  mask-image: linear-gradient(to right, transparent, black 26%);
+}
+.campaign-photo {
+  object-fit: cover;
+  object-position: center top;
+}
+/* Продолжаем верхнюю кромку неба над мегафоном, сохраняя исходные пропорции фотографии. */
+.campaign::before {
+  content: "";
+  bottom: calc(var(--photo-height) - 6px);
+  height: calc(var(--sky) + 12px);
+  background: url("new-campaign.webp") center top / var(--photo-width) 8200% no-repeat;
+  filter: blur(2px);
+}
+.campaign-body {
+  display: flex;
+  min-height: calc(var(--photo-height) + var(--sky));
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block: 48px;
+}
+.campaign h1 {
+  margin-left: -.045em;
+  font-size: min(7.5vw, 114px);
+  line-height: 1;
+  letter-spacing: -.05em;
+  font-weight: 665;
+}
+.campaign p {
+  margin-block: clamp(20px, 2vw, 36px) clamp(28px, 2.8vw, 50px);
+  max-width: min(41vw, 23.8em);
+  font-size: clamp(17px, 1.53vw, 24px);
+  line-height: 1.36;
+  letter-spacing: -.027em;
+  text-wrap: balance;
+}
+.campaign .btn { min-height: 58px; padding-inline: 25px; gap: 42px; font-size: 18px; }
+.campaign .btn svg { transition: transform .18s; }
+.campaign .btn:hover svg { transform: translateX(4px); }
+
+/* Прайс */
+.agency-section { padding-block: var(--space); }
+.agency-title {
+  font-size: clamp(36px, 4.3vw, 70px);
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+.price-heading, .agency-link, .agency-retry { display: flex; align-items: center; }
+.price-heading { gap: 18px; justify-content: space-between; margin-bottom: clamp(32px, 3.2vw, 58px); }
+.agency-link {
+  display: inline-flex;
+  gap: 12px;
+  min-height: 40px;
+  font-size: 17px;
+  font-weight: 520;
+  letter-spacing: -.025em;
+}
+.agency-link span { font-size: 1.35em; }
+.agency-link:is(:hover, :focus-visible), .catalog-row h2 a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .24em;
+}
+.price-row {
+  display: grid;
+  grid-template-columns: 7% 1fr auto auto;
+  align-items: center;
+  gap: 16px;
+  padding-block: clamp(20px, 2.5vw, 42px);
+  border-top: 1px solid var(--line);
+}
+.price-row:last-child, .catalog-row:last-child { border-bottom: 1px solid var(--line); }
+.price-row svg { margin-left: clamp(16px, 7vw, 108px); transition: transform .16s; }
+.price-row:is(:hover, :focus-visible) svg { transform: translate(3px, -3px); color: var(--accent); }
+.agency-number {
+  font-size: 15px;
+  font-weight: 510;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.price-name {
+  font-size: clamp(24px, 2.7vw, 44px);
+  font-weight: 525;
+  letter-spacing: -.052em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.agency-price { font-size: clamp(20px, 2vw, 32px); font-weight: 550; letter-spacing: -.04em; }
+.agency-price span { font-size: .68em; font-weight: 420; letter-spacing: -.022em; color: var(--muted); }
+.agency-retry { gap: 18px; flex-wrap: wrap; }
+
+/* Агентство, отзывы и вопросы */
+.agency-split { display: grid; grid-template-columns: 36% 1fr; gap: 5%; overflow-wrap: anywhere; }
+.agency-intro { background: var(--soft); }
+.agency-intro p:first-child, #review-body {
+  font-size: clamp(29px, 3vw, 48px);
+  letter-spacing: -.05em;
+  line-height: 1.14;
+  font-weight: 500;
+}
+.agency-intro p + p, #review-author, #faq p {
+  font-size: clamp(17px, 1.48vw, 22px);
+  line-height: 1.46;
+  letter-spacing: -.023em;
+}
+.agency-intro p + p { max-width: 62ch; margin-top: 28px; color: var(--muted); }
+#reviews { color: #141412; background: var(--accent); }
+#reviews :focus-visible { outline-color: #121212; }
+#review-author { margin-top: 20px; }
+.review-nav { display: flex; gap: 18px; align-items: center; margin: 32px 0 0 -10px; }
+.review-nav .site-icon:hover { background: rgb(255 255 255 / .22); }
+#review-number { font-weight: 500; font-size: 15px; font-variant-numeric: tabular-nums; }
+#faq details { border-bottom: 1px solid var(--line); }
+#faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding-block: 25px;
+  font-weight: 540;
+  font-size: clamp(21px, 1.9vw, 32px);
+  letter-spacing: -.039em;
+  line-height: 1.24;
+  list-style: none;
+}
+#faq details:first-child summary { padding-top: 10px; }
+#faq summary::-webkit-details-marker { display: none; }
+#faq summary svg { transition: transform .18s; }
+#faq details[open] svg { transform: rotate(45deg); color: var(--accent); }
+#faq p { padding: 0 42px 28px 0; color: var(--muted); white-space: pre-line; }
+
+/* Каталог и отдельная услуга */
+#catalog, #service { margin-top: clamp(32px, 4vw, 64px); overflow-wrap: anywhere; }
+.catalog-row {
+  display: grid;
+  grid-template-columns: 4% 1.35fr 1fr auto;
+  gap: 4%;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(32px, 3.5vw, 60px);
+}
+.catalog-row .agency-number { padding-top: 6px; }
+.catalog-row p, .agency-features, .service-info p {
+  font-size: clamp(16px, 1.22vw, 19px);
+  line-height: 1.53;
+  white-space: pre-line;
+}
+.catalog-row p { margin: 16px 0; color: var(--muted); }
+.catalog-row .agency-link { font-size: 16px; }
+.agency-features { padding: 0; list-style: none; }
+.agency-features li { position: relative; padding-left: 1.35em; }
+.agency-features li + li { margin-top: 10px; }
+.agency-features li::before {
+  content: "";
+  position: absolute;
+  top: .72em;
+  left: 0;
+  width: .72em;
+  height: 2px;
+  background: var(--accent);
+}
+.agency-buy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.agency-buy .btn { gap: 28px; }
+.service-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(285px, 28%);
+  align-items: start;
+  gap: clamp(34px, 4.5vw, 72px) 8%;
+}
+.service-body .title { hyphens: auto; }
+.service-lead {
+  margin-top: 26px;
+  font-size: clamp(20px, 2vw, 32px);
+  line-height: 1.4;
+  letter-spacing: -.032em;
+  color: var(--muted);
+  white-space: pre-line;
+}
+.service-body .agency-buy {
+  text-align: left;
+  padding-block: 22px;
+  border-block: 1px solid var(--line);
+  position: sticky;
+  top: 24px;
+  grid-area: 1 / 2 / span 2;
+}
+.service-body .agency-price { font-size: clamp(30px, 2.7vw, 42px); }
+.service-info section { border-top: 1px solid var(--line); padding-block: 28px; }
+.service-info section:last-child { padding-bottom: 0; }
+.service-info h2 { font-size: clamp(24px, 2vw, 32px); margin-bottom: 18px; }
+
+@media (max-width: 1000px) {
+  .catalog-row { grid-template-columns: 4% 1fr auto; gap: 18px 4%; }
+  .catalog-row > div:nth-child(3) { grid-column: 2; }
+  .catalog-row .agency-buy { grid-area: 1 / 3 / span 2; }
+  .service-body { column-gap: 4%; }
+}
+@media (max-width: 760px) {
+  .campaign .btn { gap: 26px; min-height: 52px; padding-inline: 20px; font-size: 16px; }
+  .price-row { grid-template-columns: auto 1fr auto; gap: 10px 24px; }
+  .price-row .agency-number { align-self: start; padding-top: 2px; }
+  .price-row svg { width: 22px; grid-area: 1 / 3; margin: 0; }
+  .price-row .agency-price { grid-column: 2; font-size: 18px; }
+  .agency-split { grid-template-columns: 1fr; gap: 32px; }
+  .service-body { grid-template-columns: 1fr; gap: 30px; }
+  .service-body .agency-buy { grid-area: auto; position: static; border: 0; padding: 0; }
+  .agency-buy { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .catalog-row { grid-template-columns: 1fr; gap: 14px; }
+  .catalog-row > div:nth-child(3), .catalog-row .agency-buy { grid-area: auto; }
+  .catalog-row .agency-number { display: none; }
+  .catalog-row p { margin-bottom: 6px; }
+  .catalog-row .agency-buy { margin-top: 14px; }
+}
+@media (max-width: 640px) {
+  .campaign {
+    --photo-height: min(82vw, 415px);
+    --sky: 90px;
+    background-size: cover;
+  }
+  .campaign-photo { object-position: right top; mask-image: none; }
+  .campaign::before {
+    background-position: right top;
+    mask-image: linear-gradient(transparent, black 90%);
+  }
+  .campaign-body {
+    min-height: initial;
+    padding-block: 38px calc(var(--photo-height) + 18px);
+  }
+  .campaign h1 { font-size: min(15vw, 82px); }
+  .campaign p { font-size: 17px; max-width: 24em; margin-block: 18px 22px; }
+  .agency-link { font-size: 15px; gap: 8px; }
+  .price-heading { gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+  .price-heading .agency-title { font-size: clamp(29px, 8.6vw, 46px); }
+  .price-row { column-gap: 14px; }
+  .price-name { font-size: clamp(20px, 5.2vw, 26px); }
+  .agency-buy .btn { gap: 12px; padding-inline: 18px; }
+  .service-body .title { font-size: clamp(32px, 8.7vw, 52px); }
+  .service-body .agency-price { font-size: 24px; }
+  .service-lead { margin-top: 18px; }
+}
+@media (max-width: 360px) {
+  .price-heading .agency-title { font-size: 25px; }
+  .price-heading .agency-link { font-size: 13px; }
+  .agency-buy .btn { width: 100%; }
+}

@@ -1,0 +1,184 @@
+/* Только для парного запуска /classic/ и /new/. */
+.design-dialog, .design-open {
+  --design-ink: #171815;
+  --design-bg: #fff;
+  --design-soft: #f4f4f3;
+  --design-line: #dedfdb;
+  color: var(--design-ink);
+}
+[data-theme="dark"] :is(.design-dialog, .design-open) {
+  --design-ink: #f7f7f5;
+  --design-bg: #191a18;
+  --design-soft: #2a2b28;
+  --design-line: #444540;
+}
+.design-open, .design-dialog button {
+  font: inherit;
+  color: var(--design-ink);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.design-open, .design-dialog .design-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+[data-design-layout="classic"] .design-open {
+  border-radius: 50%;
+  border: 1px solid var(--design-line);
+  background: var(--design-soft);
+  width: 36px;
+  height: 36px;
+}
+.design-open:hover, .design-dialog button:hover { background: var(--design-soft); }
+[data-design-layout="classic"] .design-open:hover { background: var(--design-line); }
+.design-open:focus-visible, .design-dialog :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.design-dialog {
+  box-sizing: border-box;
+  width: min(390px, 100% - 32px);
+  margin: auto;
+  padding: 24px;
+  border: 1px solid var(--design-line);
+  border-radius: 12px;
+  background: var(--design-bg);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.design-dialog::backdrop { background: rgb(0 0 0 / 48%); }
+.design-head, .design-dialog .design-option, .design-mode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.design-head { margin: -4px -6px 20px 0; }
+.design-head h2 { font-size: 24px; font-weight: 640; margin: 0; letter-spacing: -.03em; }
+.design-dialog .design-option {
+  width: 100%;
+  border-radius: 6px;
+  padding: 14px;
+  border: 1px solid var(--design-line);
+  font-weight: 500;
+  text-align: left;
+}
+.design-option + .design-option { margin-top: 10px; }
+.design-dialog .design-option[aria-pressed="true"] { border-color: var(--design-ink); }
+.design-option[aria-pressed="true"]::after {
+  content: "";
+  width: 8px;
+  height: 15px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  margin: -4px 6px 0 0;
+  transform: rotate(45deg);
+}
+.design-mode { cursor: pointer; margin-top: 22px; border-top: 1px solid var(--design-line); padding-top: 20px; }
+.design-mode input {
+  appearance: none;
+  width: 42px;
+  height: 24px;
+  cursor: pointer;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--design-ink);
+  background: var(--design-bg);
+  color: var(--design-ink);
+  border-radius: 14px;
+}
+.design-mode input::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--design-ink);
+}
+.design-mode input:checked { background: var(--design-ink); }
+.design-mode input:checked::before { transform: translateX(18px); background: var(--design-bg); }
+
+/* Оставляем место для настройки и длинных имён в исходной шапке. */
+[data-design-layout="classic"] .header__controls :is(#cabinetBtn, #userGreeting) {
+  max-width: 170px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+[data-design-layout="classic"] .header__controls #cartCount.is-hidden { display: none; }
+[data-design-layout="classic"] .header__controls :is(#cartBtn, #cabinetBtn, #loginBtn) {
+  transition-property: background-color, border-color, color, transform, opacity;
+}
+@media (min-width: 601px) {
+  [data-design-layout="classic"] .header__controls #cabinetBtn[style*="inline-flex"] { display: block !important; }
+}
+@media (max-width: 1050px) {
+  [data-design-layout="classic"] .header__inner { gap: 8px; padding-inline: 16px; }
+  [data-design-layout="classic"] .header__inner .logo__sub { display: none; }
+  [data-design-layout="classic"] .header__inner .nav__link { padding-inline: 7px; white-space: nowrap; }
+  [data-design-layout="classic"] .header__controls { gap: 6px; }
+  [data-design-layout="classic"] .header__controls :is(#cartBtn, #cabinetBtn, #loginBtn) { padding-inline: 10px; }
+  [data-design-layout="classic"] .header__controls :is(#cabinetBtn, #userGreeting) { max-width: 105px; }
+}
+@media (max-width: 768px) {
+  [data-design-layout="classic"] .header__inner > .nav:not(.is-open) {
+    visibility: hidden;
+    transform: translateY(calc(-100% - var(--hdr-h)));
+  }
+  [data-design-layout="classic"] .header__inner .nav .nav { display: contents; }
+}
+@media (max-width: 600px) {
+  [data-design-layout="classic"] .header__inner { padding-inline: 12px; }
+  [data-design-layout="classic"] .header__inner .logo { flex-shrink: 1; }
+  [data-design-layout="classic"] .header__inner .logo > svg { flex: none; width: 32px; }
+  [data-design-layout="classic"] .header__inner .logo__name { font-size: 13px; }
+  [data-design-layout="classic"] .header__controls #userGreeting { display: none; }
+  [data-design-layout="classic"] .header__controls :is(#cartBtn, #cabinetBtn, #loginBtn) {
+    font-size: 12px;
+    padding: 8px 7px;
+    gap: 0;
+  }
+  [data-design-layout="classic"] .header__controls #cabinetBtn { font-size: 0; }
+  [data-design-layout="classic"] #cabinetBtn::before { content: "Кабинет"; font-size: 12px; }
+  [data-design-layout="classic"] #cartBtn { position: relative; }
+  [data-design-layout="classic"] #cartCount {
+    position: absolute;
+    top: -9px;
+    right: -5px;
+    padding: 0 4px;
+    min-width: 18px;
+    text-align: center;
+    font-size: 11px;
+    line-height: 18px;
+    background: var(--text);
+    color: var(--bg);
+    border-radius: 12px;
+  }
+  [data-design-layout="classic"] .mgr-topbar { padding: 14px; gap: 8px; }
+  [data-design-layout="classic"] .mgr-topbar__right { gap: 6px; }
+  [data-design-layout="classic"] .mgr-exit-btn { padding-inline: 10px; }
+}
+@media (max-width: 465px) {
+  [data-design-layout="classic"] .logo:has(svg) .logo__text {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  [data-design-layout="classic"] .header__controls { gap: 4px; }
+}
+@media (max-width: 375px) {
+  [data-design-layout="new"] .site-bar { gap: 4px; }
+  [data-design-layout="new"] .site-bar .site-logo { font-size: 22px; gap: 4px; }
+  [data-design-layout="new"] .site-bar .site-logo img { width: 23px; }
+  [data-design-layout="new"] .site-tools :is(.site-account, .site-icon, .design-open) {
+    min-width: 0;
+    width: 36px;
+  }
+}

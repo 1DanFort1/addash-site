@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>AdDash</title>
+  <script>
+    let theme = 'new';
+    try { if (localStorage.getItem('addash-design') === 'classic') theme = 'classic'; } catch {}
+    location.replace(theme + '-index.html' + location.search + location.hash);
+  </script>
+</head>
+<body>
+  <a href="new-index.html">Новый дизайн</a> · <a href="classic-index.html">Исходный дизайн</a>
+</body>
+</html>

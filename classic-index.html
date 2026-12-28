@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <script src="accounts.js"></script><script src="management.js"></script><script src="firebase.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdDash by 1kside — Маркетинговое агентство</title>
+  <link href="classic-inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="classic-style.css" />
+  <link rel="stylesheet" href="classic-theme.css">
+  <script defer src="classic-theme.js"></script>
+</head>
+<body>
+
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#hero" class="logo" style="display:flex;align-items:center;gap:10px;">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="10" fill="url(#lg1)"/>
+          <rect x="8" y="24" width="5" height="10" rx="2" fill="white" opacity="0.9"/>
+          <rect x="17" y="18" width="5" height="16" rx="2" fill="white" opacity="0.9"/>
+          <rect x="26" y="12" width="5" height="22" rx="2" fill="white" opacity="0.9"/>
+          <polyline points="10,22 19,15 28,10" stroke="#a5f3fc" stroke-width="2"/>
+          <circle cx="10" cy="22" r="2" fill="#a5f3fc"/>
+          <circle cx="19" cy="15" r="2" fill="#a5f3fc"/>
+          <circle cx="28" cy="10" r="2" fill="#a5f3fc"/>
+          <defs><linearGradient id="lg1" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient></defs>
+        </svg>
+        <div class="logo__text">
+          <span class="logo__name">AdDash by 1kside</span>
+          <span class="logo__sub">Маркетинговое агентство</span>
+        </div>
+      </a>
+
+      <nav class="nav" id="nav">
+        <nav class="nav" id="nav">
+        <a href="classic-index.html" class="nav__link">Главная</a>
+        <a href="classic-services.html" class="nav__link">Услуги</a>
+        <a href="classic-index.html#why-us" class="nav__link">О нас</a>
+        <a href="classic-index.html#faq" class="nav__link">FAQ</a>
+</nav>
+      </nav>
+
+      <div class="header__controls">
+        <a href="classic-cabinet.html" class="btn-cabinet" id="cabinetBtn" style="display:none;">Кабинет</a>
+        <a href="classic-login.html" class="btn-login" id="loginBtn" style="display:none;">Войти</a>
+        <a href="classic-cart.html" class="btn-cart" id="cartBtn">
+          Корзина
+          <span class="cart-count is-hidden" id="cartCount">0</span>
+        </a>
+        <button class="theme-toggle" id="themeToggle">
+          <span class="theme-toggle__sun">☀️</span>
+          <span class="theme-toggle__moon">🌙</span>
+        </button>
+        <button class="burger" id="burger">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero__wrap">
+        <h1 class="hero__title">Увеличим ваши продажи <span class="text-grad">с помощью таргета и SEO</span></h1>
+        <p class="hero__sub">Помогаем бизнесу привлекать клиентов, увеличивать заявки и расти в интернете.</p>
+        <div class="hero__btns">
+          <a href="classic-services.html" class="btn btn--primary btn--lg">Наши услуги</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="why-us">
+      <div class="container">
+        <style>
+    .why-card__desc {
+        color: #ffffff !important;
+    }
+</style>
+        <header class="sec-head">
+          <span class="sec-tag sec-tag--light">Преимущества</span>
+          <h2 class="sec-title sec-title--light">Почему выбирают нас</h2>
+        </header>
+        <div class="why-grid">
+          <div class="why-card"><div class="why-card__icon">📊</div><h3>Прозрачная аналитика</h3><p>Отчёты каждую неделю</p></div>
+          <div class="why-card"><div class="why-card__icon">🧩</div><h3>Индивидуальная стратегия</h3><p>Под ваш бизнес</p></div>
+          <div class="why-card"><div class="why-card__icon">👥</div><h3>Опытная команда</h3><p>Сертифицированные специалисты</p></div>
+          <div class="why-card"><div class="why-card__icon">🎯</div><h3>Измеримый результат</h3><p>Работаем по KPI</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <h2 class="sec-title">Отзывы клиентов</h2>
+        <div class="reviews-grid">
+          <div class="review-card"><p>«Отличное агентство! Заявки пошли с первого дня.»</p><strong>Алексей</strong></div>
+          <div class="review-card"><p>«SEO вывело сайт в ТОП, очень довольны.»</p><strong>Марина</strong></div>
+          <div class="review-card"><p>«Соцсети ожили, подписчики растут.»</p><strong>Дмитрий</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--faq" id="faq">
+      <div class="container">
+        <h2 class="sec-title">Частые вопросы</h2>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-item__q">Сколько стоит запуск рекламы?<span>↓</span></button><div class="faq-item__a"><p>Цены указаны на карточках услуг.</p></div></div>
+          <div class="faq-item"><button class="faq-item__q">Через сколько будет результат?<span>↓</span></button><div class="faq-item__a"><p>Первые заявки — через 1-2 недели.</p></div></div>
+          <div class="faq-item"><button class="faq-item__q">Вы работаете с малым бизнесом?<span>↓</span></button><div class="faq-item__a"><p>Да, это наша основная аудитория.</p></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">© 2026 AdDash by 1kside</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">
+    <div class="toast__icon">✅</div>
+    <div class="toast__body">
+      <strong class="toast__title">Успешно!</strong>
+      <span class="toast__text"></span>
+    </div>
+    <button class="toast__cls">✕</button>
+  </div>
+
+  <script src="classic-script.js"></script>
+  <script src="classic-cart.js"></script>
+  <script>
+    // Ручное добавление карточек услуг (пока без БД, для теста)
+    const servicesGrid = document.getElementById('servicesGrid');
+    if (servicesGrid) {
+      servicesGrid.innerHTML = `
+        <div class="svc-card">
+          <div class="svc-card__head"><div class="svc-card__icon">🎯</div><span class="svc-card__badge">Популярное</span></div>
+          <h3 class="svc-card__title">Таргетированная реклама</h3>
+          <p class="svc-card__desc">Точечный показ объявлений вашей целевой аудитории.</p>
+          <ul class="svc-card__list"><li>✔ Настройка аудиторий</li><li>✔ A/B тестирование</li><li>✔ Еженедельные отчёты</li></ul>
+          <div class="svc-card__footer">
+            <div class="svc-card__price"><strong>25 000 ₽</strong><span>/ мес</span></div>
+            <button class="btn btn--primary btn--sm add-to-cart-btn" data-id="1" data-name="Таргетированная реклама" data-price="25000">В корзину</button>
+          </div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-card__head"><div class="svc-card__icon">🔍</div></div>
+          <h3 class="svc-card__title">SEO-продвижение</h3>
+          <p class="svc-card__desc">Вывод сайта в ТОП-10 Яндекс и Google.</p>
+          <ul class="svc-card__list"><li>✔ Технический аудит</li><li>✔ Семантическое ядро</li><li>✔ Рост позиций</li></ul>
+          <div class="svc-card__footer">
+            <div class="svc-card__price"><strong>35 000 ₽</strong><span>/ мес</span></div>
+            <button class="btn btn--primary btn--sm add-to-cart-btn" data-id="2" data-name="SEO-продвижение" data-price="35000">В корзину</button>
+          </div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-card__head"><div class="svc-card__icon">📱</div></div>
+          <h3 class="svc-card__title">Ведение соцсетей</h3>
+          <p class="svc-card__desc">Контент-план, дизайн постов и сторис.</p>
+          <ul class="svc-card__list"><li>✔ Уникальный контент</li><li>✔ Дизайн в стиле бренда</li><li>✔ Рост вовлечённости</li></ul>
+          <div class="svc-card__footer">
+            <div class="svc-card__price"><strong>20 000 ₽</strong><span>/ мес</span></div>
+            <button class="btn btn--primary btn--sm add-to-cart-btn" data-id="3" data-name="Ведение соцсетей" data-price="20000">В корзину</button>
+          </div>
+        </div>
+      `;
+      
+      // Назначаем обработчики для кнопок
+      document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const id = parseInt(this.dataset.id);
+          const name = this.dataset.name;
+          const price = parseInt(this.dataset.price);
+          if (window.Cart && Cart.addToCart) {
+          Cart.addToCart({ id, name, price });
+          } else {
+            console.log('Корзина не загружена');
+          }
+        });
+      });
+    }
+    
+    // Инициализация счётчика корзины
+    if (window.Cart && Cart.updateCartCount) {
+      Cart.updateCartCount();
+    }
+  </script>
+  <div class="toast" id="toast">
+    <div class="toast__icon">✅</div>
+    <div class="toast__body">
+        <strong class="toast__title">Успешно!</strong>
+        <span class="toast__text"></span>
+    </div>
+    <button class="toast__cls">✕</button>
+</div>
+<!-- Модальное окно подтверждения -->
+<div class="modal-confirm" id="confirmModal" style="display:none;">
+    <div class="modal-confirm__content">
+        <div class="modal-confirm__icon">🗑</div>
+        <h3 class="modal-confirm__title">Очистить корзину?</h3>
+        <p class="modal-confirm__text">Все товары будут удалены. Это действие нельзя отменить.</p>
+        <div class="modal-confirm__btns">
+            <button class="btn btn--outline" id="confirmCancelBtn">Отмена</button>
+            <button class="btn btn--primary" id="confirmOkBtn">Да, очистить</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

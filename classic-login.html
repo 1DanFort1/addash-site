@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <script src="accounts.js"></script><script src="management.js"></script><script src="firebase.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — AdDash</title>
+    <link href="classic-inter.css" rel="stylesheet">
+    <link rel="stylesheet" href="classic-style.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 24px;
+            background: var(--bg);
+        }
+        .auth-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: var(--sh-lg);
+        }
+        .auth-card h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+        .auth-card p {
+            color: var(--text-2);
+            margin-bottom: 32px;
+            font-size: 14px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--text-2);
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 14px;
+            transition: all var(--tr);
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent);
+            color: var(--accent-dark);
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .btn-submit:hover {
+            opacity: 0.85;
+        }
+        .error {
+            background: rgba(239,68,68,0.1);
+            border: 1px solid rgba(239,68,68,0.3);
+            color: #ef4444;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+        .link {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 14px;
+            color: var(--text-2);
+        }
+        .link a {
+            color: var(--text);
+            text-decoration: underline;
+        }
+        .header {
+            display: none;
+        }
+    </style>
+  <link rel="stylesheet" href="classic-theme.css">
+  <script defer src="classic-theme.js"></script>
+</head>
+<body>
+
+<header class="header" style="display: flex;">
+    <div class="container header__inner">
+        <a href="classic-index.html" class="logo">
+            <div class="logo__text">
+                <span class="logo__name">AdDash by 1kside</span>
+                <span class="logo__sub">Маркетинговое агентство</span>
+            </div>
+        </a>
+        <div class="header__controls">
+            <button class="theme-toggle" id="themeToggle">
+                <span class="theme-toggle__sun">☀️</span>
+                <span class="theme-toggle__moon">🌙</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>Вход в аккаунт</h1>
+        <p>Введите почту или логин и пароль</p>
+        
+        <div id="errorMsg" class="error" style="display: none;"></div>
+        
+        <div class="form-group">
+            <label for="email">Email или логин</label>
+            <input type="text" id="email" placeholder="Email или логин" autocomplete="username" autocapitalize="off">
+        </div>
+        <div class="form-group">
+            <label for="password">Пароль</label>
+            <input type="password" id="password" placeholder="••••••" autocomplete="current-password">
+        </div>
+        
+        <button class="btn-submit" id="loginBtn">Войти</button>
+        
+        <div class="link">
+            Нет аккаунта? <a href="classic-register.html">Зарегистрироваться</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const loginBtn = document.getElementById('loginBtn');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const errorMsg = document.getElementById('errorMsg');
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const next = urlParams.get('redirect');
+    const redirectUrl = ['classic-cart.html', 'classic-cabinet.html', 'classic-services.html'].includes(next) ? next : 'classic-index.html';
+    document.querySelector('a[href="classic-register.html"]').href = 'classic-register.html?redirect=' + redirectUrl;
+
+    loginBtn.addEventListener('click', async () => {
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!email || !password) {
+            showError('Введите почту или логин и пароль');
+            return;
+        }
+
+        loginBtn.disabled = true;
+        loginBtn.textContent = 'Вход...';
+
+        try {
+            const response = await fetch('/api/auth/login.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email, password: password })
+            });
+            const data = await response.json();
+
+            if (data.success) {
+                if (data.user.role === 'manager') {
+                    window.location.href = 'classic-manager.html';
+                } else {
+                    window.location.href = redirectUrl;
+                }
+            } else {
+                showError(data.error || 'Неверный email или пароль');
+            }
+        } catch (err) {
+            showError('Ошибка соединения с сервером');
+        } finally {
+            loginBtn.disabled = false;
+            loginBtn.textContent = 'Войти';
+        }
+    });
+
+    function showError(msg) {
+        errorMsg.textContent = msg;
+        errorMsg.style.display = 'block';
+        setTimeout(() => {
+            errorMsg.style.display = 'none';
+        }, 3000);
+    }
+
+    passwordInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') loginBtn.click();
+    });
+
+    // Тема
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    if (themeToggle) {
+        const saved = localStorage.getItem('prodv-theme');
+        if (saved) html.setAttribute('data-theme', saved);
+        themeToggle.addEventListener('click', () => {
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('prodv-theme', next);
+        });
+    }
+</script>
+</body>
+</html>

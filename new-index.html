@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <script src="accounts.js"></script><script src="management.js"></script><script src="firebase.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AdDash by 1kside — Маркетинговое агентство</title>
+  <meta name="description" content="Таргетированная реклама, SEO-продвижение и ведение соцсетей для малого бизнеса. Состав услуг и стоимость работы агентства AdDash.">
+  <link rel="icon" type="image/svg+xml" href="new-mark.svg">
+  <link rel="preload" href="new-Onest.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="new-site.css">
+  <link rel="stylesheet" href="new-agency.css">
+  <script defer src="new-cart.js"></script>
+  <script defer src="new-site.js"></script>
+  <script defer src="new-agency.js"></script>
+  <link rel="stylesheet" href="new-theme.css">
+  <script defer src="new-theme.js"></script>
+</head>
+<body>
+  <header data-header></header>
+  <main>
+    <section class="campaign" aria-labelledby="headline">
+      <img class="campaign-photo" src="new-campaign.webp" width="1774" height="887" fetchpriority="high" alt="">
+      <div class="wrap campaign-body">
+        <h1 id="headline">Маркетинг<br>для бизнеса</h1>
+        <p>Настраиваем таргетированную рекламу, продвигаем сайты в&nbsp;поиске и&nbsp;ведём соцсети.</p>
+        <a class="btn" href="new-services.html">
+          Услуги и цены
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12h20m-8-8 8 8-8 8"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap agency-section" aria-labelledby="price-title">
+      <div class="price-heading">
+        <h2 class="agency-title" id="price-title">Наши услуги</h2>
+        <a class="agency-link" href="new-services.html">Весь каталог <span aria-hidden="true">↗</span></a>
+      </div>
+      <div id="price-list" role="status"><p class="muted">Загружаем услуги…</p></div>
+    </section>
+
+    <section id="why-us" class="agency-intro" aria-labelledby="about-title">
+      <div class="wrap agency-section agency-split">
+        <h2 class="agency-title" id="about-title">Агентство</h2>
+        <div>
+          <p>В&nbsp;AdDash мы работаем с&nbsp;малым бизнесом. Помогаем найти первых клиентов и&nbsp;вернуть тех, кто уже покупал.</p>
+          <p>Сначала выясняем, какие обращения важны для вас. Потом выбираем площадки и&nbsp;запускаем продвижение. Каждую неделю показываем, сколько заявок вы получили и&nbsp;во&nbsp;сколько они обошлись.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" aria-labelledby="reviews-title" hidden>
+      <div class="wrap agency-section agency-split">
+        <h2 class="agency-title" id="reviews-title">Отзывы</h2>
+        <div>
+          <figure aria-live="polite" aria-atomic="true">
+            <blockquote id="review-body"></blockquote>
+            <figcaption id="review-author"></figcaption>
+          </figure>
+          <div class="review-nav">
+            <button type="button" class="site-icon" id="review-prev" aria-label="Предыдущий отзыв"></button>
+            <span id="review-number"></span>
+            <button type="button" class="site-icon" id="review-next" aria-label="Следующий отзыв"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap agency-section agency-split" aria-labelledby="faq-title" hidden>
+      <h2 class="agency-title" id="faq-title">Вопросы</h2>
+      <div id="faq-list"></div>
+    </section>
+  </main>
+  <footer data-footer></footer>
+</body>
+</html>

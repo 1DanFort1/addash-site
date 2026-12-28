@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <script src="accounts.js"></script><script src="management.js"></script><script src="firebase.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карточка клиента — AdDash</title>
+  <link rel="stylesheet" href="new-site.css">
+  <link rel="stylesheet" href="new-accounts.css">
+  <script defer src="new-cart.js"></script>
+  <script defer src="new-site.js"></script>
+  <script type="module" src="new-accounts-client.js"></script>
+  <link rel="stylesheet" href="new-theme.css">
+  <script defer src="new-theme.js"></script>
+</head>
+<body>
+  <header data-header></header>
+  <main class="wrap page account">
+    <a class="link" href="new-manager.html#clients">← Все клиенты</a>
+    <p id="access" role="status">Загружаем данные…</p>
+    <div id="workspace" hidden>
+      <div id="client-data"></div>
+      <div id="client-work" hidden>
+        <nav class="account-nav" aria-label="Карточка клиента">
+          <a href="#orders">Заказы клиента</a>
+          <a href="#chat">Чат с клиентом</a>
+        </nav>
+        <section data-panel="orders" aria-label="Заказы клиента" hidden></section>
+        <section data-panel="chat" aria-label="Чат с клиентом" hidden></section>
+      </div>
+    </div>
+  </main>
+  <footer data-footer></footer>
+</body>
+</html>
